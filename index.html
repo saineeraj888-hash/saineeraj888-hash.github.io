@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sai Neeraj Vojjala, civil engineer</title>
+<meta property="og:title" content="Sai Neeraj Vojjala, civil engineer">
+<meta property="og:description" content="Estimating, quantities, cost control and fit-out coordination.">
+<meta name="description" content="Civil engineer in London. Estimating, quantities, cost control and fit-out coordination. MSc Construction Engineering Management.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* Colours follow the highlighters a surveyor uses to mark up a drawing: one colour per item measured */
+:root{color-scheme:light;--ink:#17202b;--soft:#51606f;--line:#cfd6dc;--floor:#ffe14d;--wall:#ffb3c4;--skirt:#2fae5a;--ceil:#a5dcf7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-weight:750;font-stretch:112%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.25;font-weight:700}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:16px;font-size:16px}
+nav a{padding-block:10px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:700}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 48px;align-items:end;padding-block:clamp(20px,4vw,48px) 30px}
+h1{font-size:clamp(38px,6vw,72px)}
+.top p{font-size:19px;max-width:46ch}
+.tool{display:grid;grid-template-columns:1.55fr 1fr;border-block:2px solid var(--ink)}
+.plan{padding:22px 0}.plan svg{display:block;width:100%;height:auto}
+.side{border-left:2px solid var(--ink);padding:22px 0 22px 32px;display:flex;flex-direction:column;gap:16px}
+.side label{display:grid;grid-template-columns:62px 1fr 62px;align-items:center;gap:12px;min-height:44px}
+.side output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+th{font-weight:500;color:var(--soft);font-size:14px}
+th,td{padding:9px 0;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td i{display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px}
+tbody tr:hover,tbody tr:focus-visible{background:#f3f5f7}
+tfoot td{border:0;font-size:21px;font-weight:750;padding-top:14px}
+.note{font-size:14px;color:var(--soft)}
+#room .p{transition:opacity .15s}#room[data-on] .p{opacity:.16}
+#room[data-on=floor] .floor,#room[data-on=wall] .wall,#room[data-on=skirt] .skirt,#room[data-on=ceil] .ceil{opacity:1}
+@media(max-width:860px){.top,.tool{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:2px solid var(--ink);padding-left:0}nav a:first-child{width:100%}}
+</style>
+<header class="w">
+<nav aria-label="Main"><a href="#">Sai Neeraj Vojjala</a><a href="#work">Work</a><a href="#poster">Poster</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<h1>I measure the work, price it and follow it to handover.</h1>
+<p>I’m a civil engineer in London with experience in home refurbishment here and small building sites in India. Here’s how I think about a room: open it flat, mark each surface, then price it.</p>
+</div>
+<section class="tool" aria-label="Room take-off">
+<div class="plan"><svg id="room" role="img" aria-label="A room unfolded flat: the floor in the middle, four walls around it and the ceiling on the right"></svg></div>
+<div class="side">
+<div>
+<label for="L">Length<input type="range" id="L" min="3" max="8" step="0.1" value="5"><output id="oL"></output></label>
+<label for="W">Width<input type="range" id="W" min="3" max="6" step="0.1" value="4"><output id="oW"></output></label>
+<label for="H">Height<input type="range" id="H" min="2.4" max="3.5" step="0.1" value="2.7"><output id="oH"></output></label>
+</div>
+<table>
+<thead><tr><th>Item</th><th>Quantity</th><th>Rate</th><th>AED</th></tr></thead>
+<tbody id="boq"></tbody>
+<tfoot><tr><td colspan="2">Total</td><td colspan="2" id="tot"></td></tr></tfoot>
+</table>
+<p class="note">The door and window are deducted from the walls. Rates are practice figures, not market prices.</p>
+</div>
+</section>
+</header>
+<style>
+section.s{padding-block:clamp(56px,8vw,104px)}
+.job{display:grid;grid-template-columns:1fr 2fr;gap:10px 48px;padding-block:30px;border-top:1px solid var(--line)}
+#work h2{margin-bottom:34px}
+.job p{color:var(--soft)}.job li{padding-left:22px;position:relative;max-width:68ch}
+.job li+li{margin-top:9px}.job li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;background:var(--ink)}
+.big{background:var(--floor)}
+.big .w{display:grid;grid-template-columns:auto 1fr;gap:16px 56px;align-items:center;padding-block:clamp(40px,6vw,72px)}
+.big strong{font-size:clamp(58px,11vw,136px);font-weight:800;font-stretch:112%;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.big p{font-size:20px;max-width:46ch}
+@media(max-width:760px){.job,.big .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="s w" id="work">
+<h2>Where I’ve worked</h2>
+<div class="job"><div><h3>Property Maintenance Coordinator</h3><p>Gia Homes, London<br>May 2023 to February 2026</p></div>
+<ul><li>Met clients, agreed what they needed and turned it into a small quotation for approval before work started.</li>
+<li>Priced jobs from supplier material rates: sheet flooring, painting, wardrobes, cupboards and storage.</li>
+<li>Gave work to carpenters and small firms, paid an advance for materials, and released the balance after checking completion photos.</li>
+<li>Tracked materials, deliveries, contracts, approvals and invoices through the company system.</li></ul></div>
+<div class="job"><div><h3>Site Civil Engineer, freelance</h3><p>Karimnagar, India<br>May 2021 to May 2022</p></div>
+<ul><li>Estimated tile, paint and wardrobe quantities, with wastage and cost, alongside an interior designer.</li>
+<li>Checked tile levels and drainage slopes on small building sites.</li>
+<li>Kept Excel cost sheets for labour, materials, transport and vehicle hire.</li>
+<li>Sent daily progress photos and attended monthly valuation checks.</li></ul></div>
+<div class="job"><div><h3>Reconstruction Engineer</h3><p>SRSP Canal, km 205 to 209, Warangal, India<br>May to June 2018</p></div>
+<ul><li>Carried out site surveys and tracked materials on a government canal project.</li>
+<li>Tested materials: slump, cube curing and crushing, sieve analysis and rebound hammer.</li></ul></div>
+<div class="job"><div><h3>Civil Engineering Intern</h3><p>Government of Telangana, India<br>May to June 2018</p></div>
+<ul><li>Checked the quality and quantity of materials.</li></ul></div>
+</section>
+<section class="big" aria-label="Result on the canal project"><div class="w"><strong>20–25%</strong><p>less material wasted on the SRSP Canal project, by using local materials. It lowered the transport cost too.</p></div></section>
+<style>
+#poster{display:grid;grid-template-columns:1.1fr 1fr;gap:36px 64px;align-items:center}
+#poster svg{display:block;width:100%;height:auto}#poster text{stroke:none}
+#poster p{margin-top:16px;max-width:50ch}#poster ol{padding-left:22px;margin:22px 0 0}#poster li{padding:6px 0 6px 6px}
+@media(max-width:860px){#poster{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="s w" id="poster">
+<svg role="img" aria-label="Poster: what it costs to finish a room, with the ceiling, wall paint, skirting and flooring priced" stroke-width="4" viewBox="0 0 1080 1350" stroke="#141a33" fill="#141a33" stroke-linejoin="round" stroke-linecap="round"><rect width="1080" height="1350" fill="#2b45e8" stroke="none"/><path d="M206 870L526 1055L526 1062L206 877Z" fill="#ffd92e"/><path d="M782 907L526 1055L526 1062L782 914Z" fill="#ffd92e" style="filter:brightness(.88)"/><path d="M206 877L526 1062L526 1074L206 889Z" fill="#e8edf5"/><path d="M782 914L526 1062L526 1074L782 926Z" fill="#e8edf5" style="filter:brightness(.88)"/><path d="M206 889L526 1074L526 1101L206 916Z" fill="#9aa6c4"/><path d="M782 926L526 1074L526 1101L782 953Z" fill="#9aa6c4" style="filter:brightness(.88)"/><path d="M462 722L782 907L526 1055L206 870Z" fill="#ffd92e"/><path d="M430 740L750 926M398 759L718 944M366 778L686 962M334 796L654 981M302 814L622 1000M270 833L590 1018M238 852L558 1036M507 748L475 766M616 811L584 829M731 877L699 896M520 792L488 811M648 866L616 885M443 785L411 803M552 848L520 866M667 914L635 933M456 829L424 848M584 903L552 922M379 822L347 840M488 885L456 903M603 951L571 970M392 866L359 885M520 940L488 959M315 859L283 877M424 922L392 940M539 988L507 1007M327 903L295 922M456 977L424 996" stroke="#e0b400" stroke-width="2.5"/><path d="M462 722L782 907L782 707L462 522Z" fill="#ff9fb8"/><path d="M462 722L206 870L206 670L462 522Z" fill="#f5809f"/><path d="M462 722L782 907L782 894L462 709Z" fill="#22b45c" stroke-width="3"/><path d="M462 722L206 870L206 857L462 709Z" fill="#22b45c" stroke-width="3"/><path d="M609 740L718 803L718 711L609 648Z" fill="#fff" stroke-width="5"/><path d="M616 737L661 763L661 685L616 659Z" fill="#7fd0ff" stroke-width="3"/><path d="M667 766L712 792L712 715L667 689Z" fill="#7fd0ff" stroke-width="3"/><path d="M616 737L661 763L661 729Z" fill="#22b45c" stroke-width="2"/><path d="M667 766L712 792L712 770L667 729Z" fill="#22b45c" stroke-width="2"/><path d="M308 811L244 848L244 685L308 648Z" fill="#fff" stroke-width="5"/><path d="M302 814L251 844L251 689L302 659Z" fill="#6a4cff" stroke-width="3"/><circle cx="292" cy="746" r="6" fill="#ffd92e" stroke-width="3"/><path d="M690 867v30a19 9 0 0 0 38 0v-30" fill="#fff"/><ellipse cx="709" cy="867" rx="19" ry="9" fill="#ff9fb8"/><path d="M680 895v30a19 9 0 0 0 38 0v-30" fill="#fff"/><ellipse cx="699" cy="895" rx="19" ry="9" fill="#fff"/><ellipse cx="487" cy="914" rx="52" ry="17" fill="#d9ad00" stroke="none"/><g transform="translate(487 910)"><path d="M-24 -66L-25 -4H-4L0 -48L6 -4H27L24 -66Z" fill="#26336e"/><path d="M-32 -2q2 -12 14 -10h16v12zM4 -2v-10h14q14 0 16 10z"/>
+<path d="M-27 -128q27 -13 54 0l-1 68h-52z" fill="#fff"/><path d="M-27 -128q8 -5 15 -6v74h-14zM27 -128q-8 -5 -15 -6v74h14z" fill="#ff8a1f"/><path d="M-26 -90h52v11h-52z" fill="#ffd92e" stroke-width="3"/>
+<path d="M-26 -122q-24 18 -21 48l17 4" fill="none" stroke-width="22"/><path d="M-26 -122q-24 18 -21 48l17 4" fill="none" stroke="#ff8a1f" stroke-width="14"/>
+<path d="M-52 -92l34 8l-8 34l-34 -8z" fill="#fff"/><path d="M-46 -80l20 5M-49 -71l20 5" stroke-width="3"/>
+<path d="M26 -122l26 38l24 6" fill="none" stroke-width="22"/><path d="M26 -122l26 38l24 6" fill="none" stroke="#ff8a1f" stroke-width="14"/><circle cx="78" cy="-77" r="10" fill="#a86b45"/>
+<rect x="-10" y="-146" width="20" height="18" fill="#a86b45"/><path d="M-24 -178q0 38 24 38q24 0 24 -38z" fill="#a86b45"/><path d="M-10 -163v5M10 -163v5" stroke-width="5"/><path d="M-8 -152q8 7 16 0" fill="none" stroke-width="3.5"/>
+<path d="M-28 -176q0 -34 28 -34q28 0 28 34z" fill="#ffd92e"/><path d="M-35 -178h72q3 9 -5 9h-62q-8 0 -5 -9z" fill="#ffd92e"/><path d="M-7 -209v22M7 -209v22" stroke-width="3"/></g>
+<path d="M567 833L638 979" stroke-width="13"/><path d="M567 833L638 979" stroke="#fff" stroke-width="7"/><path d="M567 833L638 979" stroke-width="7" stroke-dasharray="2 9"/><rect x="552" y="818" width="30" height="30" rx="8" fill="#ff3d57"/><path d="M206 670V500" stroke="#fff" stroke-width="3" stroke-dasharray="9 9"/><path d="M782 707V537" stroke="#fff" stroke-width="3" stroke-dasharray="9 9"/><path d="M206 500L526 685L526 697L206 512Z" fill="#fff"/><path d="M782 537L526 685L526 697L782 549Z" fill="#d6e8f5"/><path d="M462 352L782 537L526 685L206 500Z" fill="#a9e2ff"/><path d="M542 398L286 546M622 444L366 592M702 491L446 639M377 401L697 586M292 450L612 635" stroke="#6fbfe8" stroke-width="3"/><ellipse cx="374" cy="449" rx="17" ry="9" fill="#fff6bf" stroke-width="3"/><ellipse cx="454" cy="495" rx="17" ry="9" fill="#fff6bf" stroke-width="3"/><ellipse cx="534" cy="541" rx="17" ry="9" fill="#fff6bf" stroke-width="3"/><ellipse cx="614" cy="588" rx="17" ry="9" fill="#fff6bf" stroke-width="3"/><text x="408" y="1072" font-size="28" font-weight="750" fill="#fff" text-anchor="middle" transform="rotate(30 408 1072)">5.0 m</text>
+<text x="664" y="1066" font-size="28" font-weight="750" fill="#fff" text-anchor="middle" transform="rotate(-30 664 1066)">4.0 m</text>
+<path d="M828 360Q754 564 680 544" fill="none" stroke="#fff"/><circle cx="680" cy="544" r="9" fill="#fff"/><rect x="806" y="338" width="236" height="132" rx="14" fill="#fff"/><path d="M808 456h232v0q0 12 -12 12h-208q-12 0 -12 -12z" fill="#a9e2ff" stroke="none"/><circle cx="828" cy="360" r="8" fill="#2b45e8"/><text x="848" y="370" font-size="27" font-weight="750">Ceiling</text>
+<text x="824" y="401" font-size="24" font-weight="500">20.00 m² × 110</text>
+<text x="824" y="443" font-size="39" font-weight="800">2,200.00</text>
+<path d="M828 662Q796 790 763 770" fill="none" stroke="#fff"/><circle cx="763" cy="770" r="9" fill="#fff"/><rect x="806" y="640" width="236" height="132" rx="14" fill="#fff"/><path d="M808 758h232v0q0 12 -12 12h-208q-12 0 -12 -12z" fill="#ff9fb8" stroke="none"/><circle cx="828" cy="662" r="8" fill="#2b45e8"/><text x="848" y="672" font-size="27" font-weight="750">Wall paint</text>
+<text x="824" y="703" font-size="24" font-weight="500">44.91 m² × 18</text>
+<text x="824" y="745" font-size="39" font-weight="800">808.38</text>
+<path d="M248 990Q278 988 308 900" fill="none" stroke="#fff"/><circle cx="308" cy="900" r="9" fill="#fff"/><rect x="34" y="968" width="236" height="132" rx="14" fill="#fff"/><path d="M36 1086h232v0q0 12 -12 12h-208q-12 0 -12 -12z" fill="#ffd92e" stroke="none"/><circle cx="248" cy="990" r="8" fill="#2b45e8"/><text x="52" y="1000" font-size="27" font-weight="750">Flooring</text>
+<text x="52" y="1031" font-size="24" font-weight="500">20.00 m² × 75</text>
+<text x="52" y="1073" font-size="39" font-weight="800">1,500.00</text>
+<path d="M828 922Q799 920 770 894" fill="none" stroke="#fff"/><circle cx="770" cy="894" r="9" fill="#fff"/><rect x="806" y="900" width="236" height="132" rx="14" fill="#fff"/><path d="M808 1018h232v0q0 12 -12 12h-208q-12 0 -12 -12z" fill="#22b45c" stroke="none"/><circle cx="828" cy="922" r="8" fill="#2b45e8"/><text x="848" y="932" font-size="27" font-weight="750">Skirting</text>
+<text x="824" y="963" font-size="24" font-weight="500">17.10 m × 20</text>
+<text x="824" y="1005" font-size="39" font-weight="800">342.00</text>
+<text x="48" y="124" font-size="88" font-weight="850" fill="#fff" style="font-stretch:116%;letter-spacing:-.025em">What does it cost</text>
+<text x="48" y="214" font-size="88" font-weight="850" fill="#fff" style="font-stretch:116%;letter-spacing:-.025em">to finish this room?</text>
+<text x="50" y="272" font-size="36" font-weight="550" fill="#fff">Measure it. Price it. Add it up.</text>
+<g transform="translate(0 -92)"><rect x="34" y="402" width="262" height="150" rx="14" fill="#ffd92e"/><text x="56" y="442" font-size="25" font-weight="650">Total, before VAT</text>
+<text x="56" y="488" font-size="30" font-weight="800">AED</text>
+<text x="56" y="532" font-size="43" font-weight="850">4,850.38</text>
+</g>
+<rect x="-5" y="1128" width="1090" height="230" fill="#ffd92e"/><g transform="translate(44 1144) scale(.86)"><rect x="4" y="8" width="52" height="46" rx="12" fill="#ff3d57"/><circle cx="30" cy="31" r="11" fill="#fff"/><path d="M56 46h26v9" fill="none" stroke-width="6"/></g>
+<text x="124" y="1184" font-size="28" font-weight="800">Measure</text>
+<text x="44" y="1232" font-size="26" font-weight="550">Take off doors</text>
+<text x="44" y="1262" font-size="26" font-weight="550">and windows</text>
+<path d="M276 1148V1262" stroke-width="3"/><g transform="translate(298 1144) scale(.86)"><path d="M6 8h44l24 24l-34 32l-34 -32z" fill="#fff"/><circle cx="24" cy="24" r="6"/></g>
+<text x="378" y="1184" font-size="28" font-weight="800">Price</text>
+<text x="298" y="1232" font-size="26" font-weight="550">Material, waste,</text>
+<text x="298" y="1262" font-size="26" font-weight="550">labour, profit</text>
+<path d="M530 1148V1262" stroke-width="3"/><g transform="translate(552 1144) scale(.86)"><path d="M10 4h46v58h-46z" fill="#fff"/><path d="M20 20h26M20 32h26M20 44h12"/><path d="M44 50l26 -30l10 9l-26 29l-13 4z" fill="#ff8a1f"/></g>
+<text x="632" y="1184" font-size="28" font-weight="800">Changes</text>
+<text x="552" y="1232" font-size="26" font-weight="550">Get them</text>
+<text x="552" y="1262" font-size="26" font-weight="550">in writing first</text>
+<path d="M784 1148V1262" stroke-width="3"/><g transform="translate(806 1144) scale(.86)"><rect x="4" y="12" width="74" height="44" rx="5" fill="#22b45c"/><circle cx="41" cy="34" r="12" fill="#fff"/></g>
+<text x="886" y="1184" font-size="28" font-weight="800">Get paid</text>
+<text x="806" y="1232" font-size="26" font-weight="550">Monthly, less</text>
+<text x="806" y="1262" font-size="26" font-weight="550">money held back</text>
+<path d="M44 1284H1036"/><text x="44" y="1324" font-size="26" font-weight="750">Sai Neeraj Vojjala, civil engineer</text>
+<text x="1036" y="1324" font-size="24" font-weight="500" text-anchor="end">Practice rates in AED, not market prices</text>
+</svg>
+<div><h2>How a room becomes a price</h2>
+<p>This poster explains quantity surveying in one picture. The total comes from four simple steps:</p>
+<ol><li>Measure each surface from the drawing.</li><li>Take off the door and window.</li><li>Build a rate from material, waste, labour, overhead and profit.</li><li>Multiply quantity by rate and add it up.</li></ol>
+<p>After that, the job is to protect the price: get changes in writing, and claim each month for the work done.</p></div>
+</section>
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:34px}
+.cols h3{padding-bottom:12px;border-bottom:8px solid var(--c)}
+.cols li{padding-block:12px;border-bottom:1px solid var(--line)}.cols small{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="skills" style="padding-bottom:clamp(56px,8vw,104px)">
+<h2>Education, software and training</h2>
+<div class="cols">
+<div style="--c:var(--ceil)"><h3>Education</h3><ul>
+<li>MSc Construction Engineering Management<small>University of East London, 2022 to 2023. Dissertation on sustainability in UK construction, with the Bullitt Center and Thames Tideway Tunnel as case studies.</small></li>
+<li>B.Tech Civil Engineering, CGPA 8.29<small>Malla Reddy Engineering College, Hyderabad, 2017 to 2021. Final-year project on using plastic in roads.</small></li></ul></div>
+<div style="--c:var(--wall)"><h3>Software</h3><ul><li>AutoCAD and Civil 3D</li><li>Revit</li><li>MS Project</li><li>Navisworks</li><li>Excel<small>Cost sheets and estimates</small></li></ul></div>
+<div style="--c:var(--skirt)"><h3>Training</h3><ul><li>SMSTS course<small>Alison, CPD certified</small></li><li>CDM 2015</li><li>Property Development and Management<small>Alison</small></li><li>CPR, AED and First Aid<small>savealife.com</small></li></ul></div>
+</div>
+</section>
+</main>
+<style>
+footer{background:var(--ceil)}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 48px;padding-block:clamp(48px,7vw,88px)}
+footer p{margin-top:16px;max-width:44ch}
+footer dt{font-size:15px}footer dd{font-size:20px;font-weight:650;margin-bottom:18px;overflow-wrap:anywhere}
+@media(max-width:760px){footer .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="contact"><div class="w">
+<div><h2>Need someone to measure, price or coordinate?</h2><p>I’m looking for site, estimating, planning or junior quantity surveying work, and I’m open to relocating.</p></div>
+<dl><dt>Email</dt><dd><a href="mailto:saineeraj888@gmail.com">saineeraj888@gmail.com</a></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sai-neeraj-vojjala-003647286">Sai Neeraj Vojjala</a></dd></dl>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), svg=$('room');
+const rates={floor:75,skirt:20,wall:18,ceil:110};
+const names={floor:'Sheet flooring',skirt:'Skirting',wall:'Wall paint',ceil:'Gypsum ceiling'};
+const colour={floor:'--floor',skirt:'--skirt',wall:'--wall',ceil:'--ceil'};
+const money=n=>n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('boq').innerHTML=Object.keys(names).map(k=>`<tr data-k="${k}" tabindex="0"><td><i style="background:var(${colour[k]})"></i>${names[k]}</td><td id="q-${k}"></td><td>${rates[k]}</td><td id="a-${k}"></td></tr>`).join('');
+// The room is drawn opened flat, like a box: floor in the middle, walls folded out, ceiling beyond the right wall
+const draw=()=>{
+const L=+$('L').value,W=+$('W').value,H=+$('H').value;
+$('oL').textContent=L.toFixed(1)+' m';$('oW').textContent=W.toFixed(1)+' m';$('oH').textContent=H.toFixed(1)+' m';
+const vw=2*H+2*L+.1,u=vw/(svg.clientWidth||700),f=(innerWidth<600?13:15)*u,s=1.6*u,vh=2*H+W+.5+f*1.4;
+const x=H+.05,y=H+.05,box=(c,x,y,w,h)=>`<rect class="p ${c}" x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${c})" stroke="#17202b" stroke-width="${s}"/>`;
+const t=(c,x,y,s,r)=>`<text class="p ${c}" x="${x}" y="${y}" font-size="${f}" text-anchor="middle" font-weight="650" fill="#17202b"${r?` transform="rotate(${r} ${x} ${y})"`:''}>${s}</text>`;
+const dx=x+L*.12,wx=x+L/2-.75,b=.09;
+svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+svg.innerHTML=
+box('wall',x,y-H,L,H)+box('wall',x,y+W,L,H)+box('wall',x-H,y,H,W)+box('wall',x+L,y,H,W)+box('ceil',x+L+H,y,L,W)+box('floor',x,y,L,W)
++`<g fill="#fff" stroke="#17202b" stroke-width="${s}"><rect x="${wx}" y="${y-.9-1.2}" width="1.5" height="1.2"/><path d="M${wx+.75} ${y-2.1}v1.2"/><rect x="${dx}" y="${y+W}" width=".9" height="2.1"/><circle cx="${dx+.75}" cy="${y+W+1.05}" r=".05"/></g>`
++`<path class="p skirt" fill="none" stroke="var(--skirt)" stroke-width="${b*1.6}" d="M${dx} ${y+W+b}H${x}M${dx+.9} ${y+W+b}H${x+L}M${x} ${y-b}H${x+L}M${x-b} ${y}V${y+W}M${x+L+b} ${y}V${y+W}"/>`
++t('floor',x+L/2,y+W/2,'Floor')+t('floor',x+L/2,y+W/2+f*1.3,`${L.toFixed(1)} × ${W.toFixed(1)}`)
++t('ceil',x+L*1.5+H,y+W/2,'Ceiling')+t('wall',x+L*.75,y+W+H/2+f*.3,'Wall')+t('wall',x-H/2-.04,y+W/2,'Wall')+t('wall',x+L+H/2+.04,y+W/2,'Wall')
++`<g stroke="#17202b" stroke-width="${s}"><path d="M${x} ${y+W+H+.3}H${x+L}M${x} ${y+W+H+.18}v.24M${x+L} ${y+W+H+.18}v.24M${x+L+.3} ${y+W+.24}V${y+W+H}M${x+L+.18} ${y+W+.24}h.24M${x+L+.18} ${y+W+H}h.24"/></g>`
++t('',x+L/2,y+W+H+.35+f,L.toFixed(1)+' m')+`<text x="${x+L+.5}" y="${y+W+H/2+.2}" font-size="${f}" font-weight="650" fill="#17202b">${H.toFixed(1)} m</text>`;
+const q={floor:L*W,skirt:2*(L+W)-.9,wall:2*(L+W)*H-.9*2.1-1.5*1.2,ceil:L*W};let sum=0;
+for(const k in q){const n=Math.round(q[k]*100)/100,a=Math.round(n*rates[k]*100)/100;sum+=a;$('q-'+k).textContent=n.toFixed(2)+(k==='skirt'?' m':' m²');$('a-'+k).textContent=money(a)}
+$('tot').textContent='AED '+money(sum);
+};
+for(const i of 'LWH')$(i).addEventListener('input',draw);
+for(const r of $('boq').rows){const on=()=>svg.dataset.on=r.dataset.k,off=()=>delete svg.dataset.on;
+r.addEventListener('mouseenter',on);r.addEventListener('focus',on);r.addEventListener('mouseleave',off);r.addEventListener('blur',off)}
+const ro=new ResizeObserver(draw);ro.observe(svg.parentElement);draw();
+}
+</script>
+</body>
+</html>
